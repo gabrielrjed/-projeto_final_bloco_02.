@@ -4,6 +4,8 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CategoriaModule } from './categoria/categoria.module';
 import { Categoria } from './categoria/entities/categoria.entity';
+import { ProdutoModule } from './produto/produto.module';
+import { Produto } from './produto/entities/produto.entity';
 
 @Module({
   imports: [
@@ -14,11 +16,13 @@ import { Categoria } from './categoria/entities/categoria.entity';
       username: 'root',
       password: 'root',
       database: 'db_ecommercefarmacia',
-      entities: [Categoria],
+      entities: [Categoria, Produto],
       synchronize: true,
       logging: true,
     }),
     CategoriaModule,
+    ProdutoModule,
+    
   ],
   controllers: [],
   providers: [],

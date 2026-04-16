@@ -1,0 +1,13 @@
+import { Categoria } from "../entities/categoria.entity";
+import { DeleteResult } from "typeorm";
+import { CategoriaService } from "../service/categoria.service";
+export declare class CategoriaController {
+    private readonly categoriaService;
+    constructor(categoriaService: CategoriaService);
+    findAll(): Promise<Categoria[]>;
+    findById(id: number): Promise<Categoria>;
+    findByNome(nome: string): Promise<Categoria[]>;
+    create(categoria: Categoria): Promise<Categoria>;
+    update(categoria: Categoria): Promise<Categoria>;
+    delete(id: number): Promise<DeleteResult>;
+}
